@@ -21,7 +21,7 @@ create trigger items_touch before update on public.items for each row execute fu
 
 -- Who is an admin? Add more emails inside the parentheses, separated by commas.
 create or replace function public.is_admin() returns boolean language sql stable as $$
-  select lower(coalesce(auth.jwt() ->> 'email','')) in (lower('CHANGE_ME@example.com'))
+  select lower(coalesce(auth.jwt() ->> 'email','')) in (lower('Mostafa_Hussien350@yahoo.com'))
 $$;
 
 alter table public.items enable row level security;
