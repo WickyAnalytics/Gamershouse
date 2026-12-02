@@ -1,0 +1,52 @@
+// Every editable thing and its fields. Admin forms are generated from this,
+// so adding a field is one line. Types: text | textarea | tags | lines | image | color | select | bool
+export const SCHEMA = {
+  site: { label: "Site settings", single: true, fields: [
+    { k: "brand", label: "Team name", type: "text", req: true },
+    { k: "logo", label: "Logo (optional)", type: "image" },
+    { k: "status", label: "Status badge, e.g. Taking orders now", type: "text" },
+    { k: "headline", label: "Main headline", type: "text" },
+    { k: "subheadline", label: "Text under the headline", type: "textarea", rows: 3 },
+    { k: "accent", label: "Brand colour", type: "color" },
+    { k: "discord", label: "Discord invite link", type: "text" },
+    { k: "email", label: "Email (optional)", type: "text" },
+    { k: "stats", label: "Numbers strip. One per line: value | label (leave empty to hide)", type: "lines", rows: 3 },
+    { k: "features", label: "Why choose us. One per line: Title | text", type: "lines", rows: 5 },
+    { k: "steps", label: "How it works. One per line: Title | text", type: "lines", rows: 5 },
+    { k: "more_games", label: "Text on the “more games” tile", type: "text" },
+    { k: "disclaimer", label: "Footer disclaimer", type: "textarea", rows: 2 } ] },
+  game: { label: "Game", fields: [
+    { k: "name", label: "Game name", type: "text", req: true },
+    { k: "status", label: "Status", type: "select", options: ["Live", "Coming soon"] },
+    { k: "tagline", label: "Short tagline (shown on the game card)", type: "text" },
+    { k: "description", label: "Description (shown on the game page)", type: "textarea", rows: 4 },
+    { k: "notice", label: "Important notice above the price list (optional)", type: "textarea", rows: 3 },
+    { k: "contact", label: "Direct contact for this game, e.g. Discord name (optional)", type: "text" },
+    { k: "accent", label: "Game colour", type: "color" },
+    { k: "cover", label: "Cover image (optional, a colour cover is used if empty)", type: "image" } ] },
+  service: { label: "Service", fields: [
+    { k: "category", label: "Category (services are grouped by this)", type: "text", req: true, list: "category" },
+    { k: "title", label: "Service", type: "text", req: true },
+    { k: "price", label: "Price in USD (leave empty or write Quote for a custom quote)", type: "text" },
+    { k: "unit", label: "Price unit, e.g. / hour (optional)", type: "text" },
+    { k: "eta", label: "ETA, e.g. 1-2 days (optional)", type: "text" },
+    { k: "includes", label: "What’s included (one per line, optional)", type: "lines", rows: 5 },
+    { k: "notes", label: "Notes / requirements (optional)", type: "textarea", rows: 3 },
+    { k: "badge", label: "Badge, e.g. Save $15 (optional)", type: "text" },
+    { k: "hot", label: "Mark as popular", type: "bool" } ] },
+  member: { label: "Booster", fields: [
+    { k: "name", label: "Name", type: "text", req: true },
+    { k: "role", label: "Role, e.g. Aion 2 booster", type: "text" },
+    { k: "games", label: "Games (comma separated)", type: "tags" },
+    { k: "bio", label: "Short bio", type: "textarea", rows: 3 },
+    { k: "discord", label: "Discord name (optional)", type: "text" },
+    { k: "avatar", label: "Photo (optional)", type: "image" } ] },
+  review: { label: "Review", fields: [
+    { k: "author", label: "Customer name", type: "text", req: true },
+    { k: "game", label: "Game", type: "text" },
+    { k: "rating", label: "Rating (1-5)", type: "text" },
+    { k: "text", label: "Review", type: "textarea", rows: 4, req: true } ] },
+  faq: { label: "Question", fields: [
+    { k: "question", label: "Question", type: "text", req: true },
+    { k: "answer", label: "Answer", type: "textarea", rows: 4 } ] },
+};
