@@ -4,7 +4,7 @@
 //  The anon key is SAFE to publish: the database rules decide what it may do.
 // ─────────────────────────────────────────────────────────────
 window.SITE_CONFIG = {
-  supabaseUrl: "",      // e.g. "https://abcdxyz.supabase.co"
-  supabaseAnonKey: "",  // Project Settings → API → "anon public" (or publishable) key
+  supabaseUrl: "https://lheplpdetvmlyhgcxkaq.supabase.co",      // e.g. "https://abcdxyz.supabase.co"
+  supabaseAnonKey: "sb_publishable_W0h5piEhvbfbC8oOFbXbwQ_b13ALg00",  // Project Settings → API → "anon public" (or publishable) key
   bucket: "site"        // storage bucket created by supabase/setup.sql
 };
